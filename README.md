@@ -137,9 +137,22 @@ The full walkthrough is in **[docs/SETUP.md](docs/SETUP.md)**. Upgrading from th
 
 ## 🤖 AI disclosure
 
-- **Built with AI assistance.** The workflow was designed, built and tested by me. Gemini helped draft the original setup guide and script, and Claude helped write v2 and organize this repository.
-- **Uses AI at runtime.** Identification and price estimates come from Google's Gemini API and can be wrong. Always double-check anything valuable.
-- **Your data stays yours.** Photos are sent to the Gemini API only to identify the item. Everything else lives in your own Google Sheet and Drive.
+**How this was built**
+- I designed the workflow, decided what it should do, and tested it on my own collection (cards, coins, cameras, watches and memorabilia).
+- Gemini helped draft the original v1 setup guide and script.
+- Claude (Anthropic) wrote most of the v2.x code and documentation from my direction, including the Grade Estimator, dashboard, free/paid editions and test suite. I reviewed and ran everything before publishing, but read the code before you trust it with your data.
+
+**What the AI does when you run it**
+- **Identifies items and fills in details** from your photos (Google's Gemini API).
+- **Estimates prices.** Free tier: from the model's own knowledge. Paid tier: from sold listings it finds with Google Search. Either can pick the wrong variant or condition.
+- **Estimates card grades** (Grade Estimator). This is a pre-grade from photos, not a grading service, and it can't see everything a grader with a lamp can.
+- **Never** grades, authenticates or certifies anything in your own columns, and never overwrites values you've typed.
+
+**Your data**
+- Photos and item details are sent to the Gemini API only to identify, price and grade items. Everything else stays in your own Google Sheet and Drive.
+- On the free tier, Google may use what you send to improve its products. On the paid tier, Google says it doesn't. See [docs/TIERS.md](docs/TIERS.md).
+
+Always double-check anything valuable against real sold listings or an expert.
 
 ## 🤝 Contributing
 
