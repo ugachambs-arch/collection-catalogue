@@ -146,10 +146,10 @@ Your Google One / Google AI Pro subscription is separate from API billing and do
 
 | Setting | Default | Why |
 |---|---|---|
-| `GEMINI_MODELS` | `gemini-3.5-flash-lite`, then `gemini-3.1-flash-lite`, then `gemini-3.5-flash` | Models to try in order. If one is overloaded or retired, the script moves to the next. Edit the list any time |
+| `GEMINI_MODELS` | Free: `gemini-3.5-flash-lite`, then `gemini-3.5-flash`. Paid adds `gemini-3.8-flash` as a last backup | Models to try in order. If one is overloaded, retired or not available on your tier, the script moves to the next. Edit the list any time |
 | `DELAY_MS` | `4500` | About 13 requests per minute, under the free-tier limit of 15 |
 | `MAX_ITEMS_PER_RUN` | `5` | Up to 10 AI calls per run, well under the 6-minute script limit |
 | `REVIEW_THRESHOLD` | `0.75` | Raise it to review more items; lower it to review fewer |
 | `RECHECK_DAYS` | `90` | How old an AI estimate must be before `recheckPrices` refreshes it |
-| `GRADING_COST_USD` | `25` | Your all-in cost to grade one card, used for Worth Grading?. Check PSA's current prices |
+| `GRADING_COST_USD` | `45` | Your all-in cost to grade one card, used for Worth Grading?. Check PSA's current prices |
 | `WORTH_GRADING_MIN_GAIN_USD` | `25` | How much a graded card must beat raw (after the cost) to count as worth grading |

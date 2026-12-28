@@ -53,9 +53,9 @@ To check a card again, set its Status to **Retry**.
 
 | Setting | Default | |
 |---|---|---|
-| `GRADING_COST_USD` | `25` | What grading one card costs you all in (fee plus shipping). Check PSA's current price list and update it |
+| `GRADING_COST_USD` | `45` | What grading one card costs you all in (fee plus shipping both ways). In December 2026 PSA Value was $39.99 a card, or $31.99 for Bulk with a Collectors Club membership. Check their current price list |
 | `WORTH_GRADING_MIN_GAIN_USD` | `25` | "Yes" only when the graded value, minus the cost, beats raw by at least this much |
-| `GRADE_MODELS` | `gemini-3.5-flash` first | A stronger model first, since close-up judgement matters here |
+| `GRADE_MODELS` | Paid: `gemini-3.8-flash` first. Free: `gemini-3.5-flash` first | The strongest available model first, since close-up judgement matters here. 3.8 Flash costs more per call, but grade checks are few |
 | `GRADE_MAX_PER_RUN` | `3` | Checks per bot run |
 
 After changing the two money settings, run `recomputeWorthGrading` to update every card (no AI calls).
