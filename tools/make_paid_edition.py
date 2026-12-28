@@ -34,6 +34,11 @@ const DELAY_MS = 1000;                  // pause between Gemini calls (paid rate
 const USE_SEARCH_FOR_PRICES = true;     // live eBay sold prices via Google Search. Billed per search after the monthly free allowance
 const BULK_MAX_ITEMS_PER_RUN = 100;     // the bulk worker keeps going until this many or the 4-minute limit
 const BULK_TRIGGER_MINUTES = 5;         // how often the bulk worker runs while there is a queue (1, 5, 10, 15 or 30)
+// Models to try, in order. If one is overloaded or unavailable, the script moves to the next.
+// Check current names and prices at https://ai.google.dev/gemini-api/docs/models and edit these any time.
+const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.8-flash'];  // identifying and pricing: cheapest first
+// Grade Estimator: the strongest Flash model first. It costs more per call (a few cents per check), but grading is low volume
+const GRADE_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite'];
 // ===== End of edition settings ====="""
 
 out, n1 = re.subn(r'/\*! =+.*?=+ \*/', lambda m: BANNER, free, count=1, flags=re.S)

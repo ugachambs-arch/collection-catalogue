@@ -45,12 +45,14 @@ const DELAY_MS = 1000;                  // pause between Gemini calls (paid rate
 const USE_SEARCH_FOR_PRICES = true;     // live eBay sold prices via Google Search. Billed per search after the monthly free allowance
 const BULK_MAX_ITEMS_PER_RUN = 100;     // the bulk worker keeps going until this many or the 4-minute limit
 const BULK_TRIGGER_MINUTES = 5;         // how often the bulk worker runs while there is a queue (1, 5, 10, 15 or 30)
+// Models to try, in order. If one is overloaded or unavailable, the script moves to the next.
+// Check current names and prices at https://ai.google.dev/gemini-api/docs/models and edit these any time.
+const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.8-flash'];  // identifying and pricing: cheapest first
+// Grade Estimator: the strongest Flash model first. It costs more per call (a few cents per check), but grading is low volume
+const GRADE_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite'];
 // ===== End of edition settings =====
 
 // ===== Settings =====
-// Models to try, in order. If one is overloaded (503) or unavailable, the script moves to the next.
-// Check current names at https://ai.google.dev/gemini-api/docs/models and edit this list any time.
-const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.5-flash'];
 const MAX_ITEMS_PER_RUN = 5;       // each item can take 2 calls; keeps runs well under the 6-minute limit
 const REVIEW_THRESHOLD = 0.75;     // below this AI confidence, Status becomes "Needs Review"
 const MAX_PHOTOS = 3;
@@ -64,13 +66,12 @@ const RECHECK_DAYS = 90;           // recheckPrices() refreshes AI estimates old
 const MAX_RECHECKS_PER_RUN = 10;
 
 // Trading cards: values at PSA 8, 9 and 10 (best with USE_SEARCH_FOR_PRICES on), and a "Worth Grading?" verdict
-const GRADING_COST_USD = 25;            // what grading one card costs you, all in (fee + shipping). Check PSA's current prices
+const GRADING_COST_USD = 45;            // what grading one card costs you, all in (fee + shipping both ways). Check PSA's current prices
 const WORTH_GRADING_MIN_GAIN_USD = 25;  // "Yes" only if the graded value, minus the grading cost, beats raw by at least this much
 
 // Grade Estimator: front + back photos of one card -> estimated PSA grade (a pre-grade, not a guarantee)
 const GRADE_TAB = 'Grade Checks';
 const GRADE_INBOX_FOLDER = 'Grade Inbox';  // Drive folder for bulk grade checks: photos in name order, front then back
-const GRADE_MODELS = ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']; // stronger model first for close-up judgement
 const GRADE_MAX_PER_RUN = 3;
 const INLINE_IMAGE_MAX_BYTES = 6 * 1024 * 1024;  // bigger photos are uploaded to Gemini's file store instead of sent inline
 
@@ -1224,9 +1225,12 @@ function callGemini_(prompt, imageParts, apiKey, opts) {
         Utilities.sleep(BUSY_RETRY_WAITS_MS[attempt]);
       }
     }
-    const tryNext = BUSY.indexOf(code) !== -1 || code === 404;
+    const unavailable = code === 404 || ((code === 400 || code === 403) &&
+      /model|not (found|supported|available)|free tier|permission/i.test(response.getContentText()) &&
+      !/media.?resolution/i.test(response.getContentText()));
+    const tryNext = BUSY.indexOf(code) !== -1 || unavailable;
     if (!tryNext) { if (m > 0) Logger.log(`Using backup model ${model}.`); break; }
-    Logger.log(code === 404 ? `${model} not found; trying the next model.` : `${model} still busy; trying the next model.`);
+    Logger.log(unavailable ? `${model} isn't available (${code}); trying the next model.` : `${model} still busy; trying the next model.`);
   }
   if (BUSY.indexOf(code) !== -1) {
     Logger.log('All models busy. The item will be retried on the next run.');

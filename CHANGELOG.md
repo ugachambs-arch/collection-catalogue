@@ -5,6 +5,8 @@
 - **Two editions:** `src/free-tier/Code.gs` (no billing, $0) and `src/paid-tier/Code.gs` (billing required, live prices). See [docs/TIERS.md](docs/TIERS.md) for requirements, costs and warnings
 - The paid edition won't call the API until you set `PAID_TIER_ACKNOWLEDGED = true`. The free edition stops with a clear message if live search is switched on, instead of failing request by request
 - README **Disclaimer** and "use at your own risk" notice
+- Model lists are per edition. Paid: `gemini-3.8-flash` first for grade checks and as a last backup. A model that isn't available on your tier is skipped instead of stopping the run
+- Default `GRADING_COST_USD` raised to $45 to match PSA's December 2026 prices
 
 - **PSA 8 / 9 / 10 values for trading cards**, found with the same live search as raw prices, plus a **Graded Comps** summary. Cards with too few graded sales stay blank instead of guessed
 - **Worth Grading?** on every card: Yes, PSA 10 only, No or No comps, based on your grading cost (`GRADING_COST_USD`) and minimum gain
